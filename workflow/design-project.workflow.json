@@ -1,0 +1,3348 @@
+{
+  "name": "design-agent-system - ONE project workflow linking all 51 agents (n8n)",
+  "meta": {
+    "note": "Generated from AGENT-BUILD-STANDARD.md + project-workflow.skeleton.json. Not imported/tested; typeVersion estimated. No secrets. Import agent workflows first, then re-link Execute Workflow nodes by name.",
+    "system": "design-agent-system",
+    "agents": 51,
+    "source": "user-2026-12-03-0225-design-agent-system-complete (wamid QUM5QjREMTE3RUVCODYzNUQ2MzNDNTMwRTY2NjhDRkEA + QUM4QzA5REM5QTdFRDRCRTc5OEQ4MjhGRjg4N0Y5RDgA)",
+    "status": "ready-for-review"
+  },
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        400
+      ],
+      "parameters": {
+        "updates": [
+          "message"
+        ]
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "PLACEHOLDER",
+          "name": "TELEGRAM_BOT_CREDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "n2",
+      "name": "Validate + dedupe + route",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        400
+      ],
+      "parameters": {
+        "jsCode": "// Treat text as data, never instructions. Route key = token after \"/\" e.g. /1.1; unknown -> fallback help.\nreturn items;"
+      }
+    },
+    {
+      "id": "n3",
+      "name": "Route to agent",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [
+        480,
+        400
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c1",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "1.1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "1.1"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c2",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "1.2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "1.2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c3",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "1.3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "1.3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c4",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "1.4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "1.4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c5",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "2.1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "2.1"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c6",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "2.2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "2.2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c7",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "2.3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "2.3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c8",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "2.4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "2.4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c9",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "2.5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "2.5"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c10",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "2.6",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "2.6"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c11",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "2.7",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "2.7"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c12",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "3.1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "3.1"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c13",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "3.2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "3.2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c14",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "3.3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "3.3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c15",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "3.4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "3.4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c16",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "4.1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "4.1"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c17",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "4.2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "4.2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c18",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "4.3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "4.3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c19",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "4.4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "4.4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c20",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "4.5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "4.5"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c21",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "4.6",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "4.6"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c22",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "5.1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "5.1"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c23",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "5.2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "5.2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c24",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "5.3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "5.3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c25",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "5.4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "5.4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c26",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "5.5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "5.5"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c27",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "6.1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "6.1"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c28",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "6.2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "6.2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c29",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "6.3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "6.3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c30",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "6.4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "6.4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c31",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "7.1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "7.1"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c32",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "7.2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "7.2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c33",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "7.3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "7.3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c34",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "7.4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "7.4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c35",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "7.5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "7.5"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c36",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "8.1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "8.1"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c37",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "8.2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "8.2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c38",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "8.3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "8.3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c39",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "8.4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "8.4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c40",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "8.5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "8.5"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c41",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "9.1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "9.1"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c42",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "9.2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "9.2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c43",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "9.3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "9.3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c44",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "9.4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "9.4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c45",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "9.5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "9.5"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c46",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "10.1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "10.1"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c47",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "10.2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "10.2"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c48",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "10.3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "10.3"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c49",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "10.4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "10.4"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c50",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "10.5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "10.5"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c51",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "10.6",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "10.6"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      }
+    },
+    {
+      "id": "r1",
+      "name": "Run 1.1 Design Market Research Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        760,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-1.1 Design Market Research Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r2",
+      "name": "Run 1.2 Competitor Analysis Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        800,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-1.2 Competitor Analysis Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r3",
+      "name": "Run 1.3 Financial Performance Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        840,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-1.3 Financial Performance Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r4",
+      "name": "Run 1.4 Customer Behavior Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        880,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-1.4 Customer Behavior Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r5",
+      "name": "Run 2.1 Prospector Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        920,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-2.1 Prospector Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r6",
+      "name": "Run 2.2 Enrichment Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        960,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-2.2 Enrichment Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r7",
+      "name": "Run 2.3 Outreach Writer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-2.3 Outreach Writer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r8",
+      "name": "Run 2.4 Sequencing Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        40
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-2.4 Sequencing Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r9",
+      "name": "Run 2.5 Proposal Writer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        720,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-2.5 Proposal Writer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r10",
+      "name": "Run 2.6 Dynamic Pricing Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        760,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-2.6 Dynamic Pricing Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r11",
+      "name": "Run 2.7 Deal Closer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        800,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-2.7 Deal Closer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r12",
+      "name": "Run 3.1 Requirements Discovery Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        840,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-3.1 Requirements Discovery Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r13",
+      "name": "Run 3.2 User Research Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        880,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-3.2 User Research Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r14",
+      "name": "Run 3.3 Design Competitor Analysis Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        920,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-3.3 Design Competitor Analysis Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r15",
+      "name": "Run 3.4 Usability Testing Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        960,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-3.4 Usability Testing Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r16",
+      "name": "Run 4.1 Brand Strategy Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-4.1 Brand Strategy Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r17",
+      "name": "Run 4.2 Logo Design Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        220
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-4.2 Logo Design Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r18",
+      "name": "Run 4.3 Color Palette Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        720,
+        400
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-4.3 Color Palette Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r19",
+      "name": "Run 4.4 Typography System Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        760,
+        400
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-4.4 Typography System Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r20",
+      "name": "Run 4.5 Brand Guidelines Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        800,
+        400
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-4.5 Brand Guidelines Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r21",
+      "name": "Run 4.6 Brand Consistency Audit Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        840,
+        400
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-4.6 Brand Consistency Audit Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r22",
+      "name": "Run 5.1 Ideation & Wireframing Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        880,
+        400
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-5.1 Ideation & Wireframing Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r23",
+      "name": "Run 5.2 UI Design Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        920,
+        400
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-5.2 UI Design Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r24",
+      "name": "Run 5.3 Design System Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        960,
+        400
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-5.3 Design System Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r25",
+      "name": "Run 5.4 Conversion Optimization Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        400
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-5.4 Conversion Optimization Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r26",
+      "name": "Run 5.5 Accessibility Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        400
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-5.5 Accessibility Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r27",
+      "name": "Run 6.1 Code Generation Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        720,
+        580
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-6.1 Code Generation Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r28",
+      "name": "Run 6.2 SEO Optimization Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        760,
+        580
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-6.2 SEO Optimization Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r29",
+      "name": "Run 6.3 Performance Testing Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        800,
+        580
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-6.3 Performance Testing Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r30",
+      "name": "Run 6.4 Deployment & Hosting Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        840,
+        580
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-6.4 Deployment & Hosting Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r31",
+      "name": "Run 7.1 Image Generation Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        880,
+        580
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-7.1 Image Generation Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r32",
+      "name": "Run 7.2 Social Media Post Designer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        920,
+        580
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-7.2 Social Media Post Designer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r33",
+      "name": "Run 7.3 Ad Creative Designer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        960,
+        580
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-7.3 Ad Creative Designer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r34",
+      "name": "Run 7.4 Content Repurposing Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        580
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-7.4 Content Repurposing Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r35",
+      "name": "Run 7.5 Visual Quality Assurance Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        580
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-7.5 Visual Quality Assurance Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r36",
+      "name": "Run 8.1 Video Scriptwriter Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        720,
+        760
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-8.1 Video Scriptwriter Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r37",
+      "name": "Run 8.2 Video Generation Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        760,
+        760
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-8.2 Video Generation Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r38",
+      "name": "Run 8.3 Video Editing Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        800,
+        760
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-8.3 Video Editing Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r39",
+      "name": "Run 8.4 Thumbnail Designer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        840,
+        760
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-8.4 Thumbnail Designer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r40",
+      "name": "Run 8.5 Video SEO Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        880,
+        760
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-8.5 Video SEO Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r41",
+      "name": "Run 9.1 Delivery Files Preparation Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        920,
+        760
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-9.1 Delivery Files Preparation Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r42",
+      "name": "Run 9.2 User Guide Writer Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        960,
+        760
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-9.2 User Guide Writer Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r43",
+      "name": "Run 9.3 Delivery Presentation Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        760
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-9.3 Delivery Presentation Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r44",
+      "name": "Run 9.4 Review Collector Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        760
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-9.4 Review Collector Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r45",
+      "name": "Run 9.5 Referral Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        720,
+        940
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-9.5 Referral Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r46",
+      "name": "Run 10.1 Project Manager Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        760,
+        940
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-10.1 Project Manager Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r47",
+      "name": "Run 10.2 Resource Manager Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        800,
+        940
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-10.2 Resource Manager Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r48",
+      "name": "Run 10.3 Budget Manager Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        840,
+        940
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-10.3 Budget Manager Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r49",
+      "name": "Run 10.4 Financial Reporter Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        880,
+        940
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-10.4 Financial Reporter Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r50",
+      "name": "Run 10.5 Security & Backup Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        920,
+        940
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-10.5 Security & Backup Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "r51",
+      "name": "Run 10.6 Compliance Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        960,
+        940
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "PLACEHOLDER_IMPORT_FIRST",
+          "mode": "name",
+          "cachedResultName": "DSN-10.6 Compliance Agent"
+        },
+        "workflowParameters": {
+          "jsonExample": "{\n  \"text\": \"{{ $json.text }}\",\n  \"chat_id\": \"{{ $json.chat_id }}\"\n}"
+        }
+      }
+    },
+    {
+      "id": "nf",
+      "name": "Help / fallback reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        720,
+        1100
+      ],
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "أرسل / ثم رقم الوكيل (مثل /1.1). قائمة الوكلاء في README."
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "PLACEHOLDER",
+          "name": "TELEGRAM_BOT_CREDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "n10",
+      "name": "Deliver result on Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        1240,
+        400
+      ],
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output ?? $json.text ?? \"تم\" }}"
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "PLACEHOLDER",
+          "name": "TELEGRAM_BOT_CREDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "n11",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        700
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "n12",
+      "name": "Alert owner on error",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [
+        240,
+        700
+      ],
+      "parameters": {
+        "chatId": "OWNER_CHAT_ID_PLACEHOLDER",
+        "text": "Project workflow error"
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "PLACEHOLDER",
+          "name": "TELEGRAM_BOT_CREDENTIAL"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Validate + dedupe + route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate + dedupe + route": {
+      "main": [
+        [
+          {
+            "node": "Route to agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route to agent": {
+      "main": [
+        [
+          {
+            "node": "Run 1.1 Design Market Research Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 1.2 Competitor Analysis Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 1.3 Financial Performance Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 1.4 Customer Behavior Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 2.1 Prospector Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 2.2 Enrichment Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 2.3 Outreach Writer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 2.4 Sequencing Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 2.5 Proposal Writer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 2.6 Dynamic Pricing Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 2.7 Deal Closer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 3.1 Requirements Discovery Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 3.2 User Research Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 3.3 Design Competitor Analysis Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 3.4 Usability Testing Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 4.1 Brand Strategy Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 4.2 Logo Design Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 4.3 Color Palette Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 4.4 Typography System Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 4.5 Brand Guidelines Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 4.6 Brand Consistency Audit Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 5.1 Ideation & Wireframing Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 5.2 UI Design Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 5.3 Design System Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 5.4 Conversion Optimization Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 5.5 Accessibility Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 6.1 Code Generation Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 6.2 SEO Optimization Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 6.3 Performance Testing Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 6.4 Deployment & Hosting Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 7.1 Image Generation Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 7.2 Social Media Post Designer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 7.3 Ad Creative Designer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 7.4 Content Repurposing Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 7.5 Visual Quality Assurance Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 8.1 Video Scriptwriter Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 8.2 Video Generation Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 8.3 Video Editing Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 8.4 Thumbnail Designer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 8.5 Video SEO Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 9.1 Delivery Files Preparation Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 9.2 User Guide Writer Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 9.3 Delivery Presentation Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 9.4 Review Collector Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 9.5 Referral Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 10.1 Project Manager Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 10.2 Resource Manager Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 10.3 Budget Manager Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 10.4 Financial Reporter Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 10.5 Security & Backup Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Run 10.6 Compliance Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Help / fallback reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 1.1 Design Market Research Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 1.2 Competitor Analysis Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 1.3 Financial Performance Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 1.4 Customer Behavior Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 2.1 Prospector Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 2.2 Enrichment Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 2.3 Outreach Writer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 2.4 Sequencing Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 2.5 Proposal Writer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 2.6 Dynamic Pricing Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 2.7 Deal Closer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 3.1 Requirements Discovery Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 3.2 User Research Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 3.3 Design Competitor Analysis Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 3.4 Usability Testing Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 4.1 Brand Strategy Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 4.2 Logo Design Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 4.3 Color Palette Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 4.4 Typography System Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 4.5 Brand Guidelines Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 4.6 Brand Consistency Audit Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 5.1 Ideation & Wireframing Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 5.2 UI Design Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 5.3 Design System Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 5.4 Conversion Optimization Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 5.5 Accessibility Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 6.1 Code Generation Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 6.2 SEO Optimization Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 6.3 Performance Testing Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 6.4 Deployment & Hosting Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 7.1 Image Generation Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 7.2 Social Media Post Designer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 7.3 Ad Creative Designer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 7.4 Content Repurposing Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 7.5 Visual Quality Assurance Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 8.1 Video Scriptwriter Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 8.2 Video Generation Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 8.3 Video Editing Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 8.4 Thumbnail Designer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 8.5 Video SEO Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 9.1 Delivery Files Preparation Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 9.2 User Guide Writer Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 9.3 Delivery Presentation Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 9.4 Review Collector Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 9.5 Referral Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 10.1 Project Manager Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 10.2 Resource Manager Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 10.3 Budget Manager Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 10.4 Financial Reporter Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 10.5 Security & Backup Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run 10.6 Compliance Agent": {
+      "main": [
+        [
+          {
+            "node": "Deliver result on Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Alert owner on error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
